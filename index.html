@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider Turístico Sensual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 100%;
+            height: 100vh;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 70%;
+            left: 5%;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            z-index: 2;
+        }
+
+        .slide-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s;
+            z-index: 3;
+        }
+
+        .nav-button:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .prev {
+            left: 2%;
+        }
+
+        .next {
+            right: 2%;
+        }
+
+        .language-buttons {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 3;
+        }
+
+        .lang-btn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.8);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .dots-container {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 3;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .slide-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="slide active">
+            <img src="images/img1.jpg" alt="Rios Caudalosos">
+            <div class="slide-content">
+                <h2>Flora</h2>
+                <p>Sin lugar a dura nuestra flora es la mas hermosa y potencailmente alineada con los saberes ancestrales que dispone nustra amazonia hermosa y bella</p>
+            </div>
+        </div>
+        <div class="slide active">
+            <img src="images/img1.jpg" alt="Montañas">
+            <div class="slide-content">
+                <h2>Rios Caudalosos</h2>
+                <p>Donde la fuerza de la Naturaleza se hace presente</p>
+            </div>
+        </div>
+        <div class="slide active">
+            <img src="images/img2.jpg" alt="Montañas">
+            <div class="slide-content">
+                <h2>Alpes Suizos</h2>
+                <p>Donde los picos nevados susurran amor a la tierra</p>
+            </div>
+        </div>
+        <div class="slide active">
+            <img src="images/img3.jpg" alt="Montañas">
+            <div class="slide-content">
+                <h2>Nuestra Flora</h2>
+                <p>Nuestra riqueza radica en la belleza que tiene nuestro Oriente en fauna silvestre</p>
+            </div>
+        </div>
+        <div class="slide active">
+            <img src="images/img3.jpg" alt="Montañas">
+            <div class="slide-content">
+                <h2>Nuestra Flora</h2>
+                <p>Nuestra riqueza radica en la belleza que tiene nuestro Oriente en fauna silvestre</p>
+        </div>
+        </div>
+        <div class="slide active">
+            <img src="images/img4.jpg" alt="Montañas">
+            <div class="slide-content">
+                <h2>SOlo PARA CEHQUEAR</h2>
+                <p>Esta es la parte que no me gusta mucho y no se que hacer</p>
+            </div>
+        </div>
+        <!-- Repetir 5 veces más con diferentes imágenes y textos -->
+        <!-- (Añadir más slides con la misma estructura) -->
+
+        <button class="nav-button prev">←</button>
+        <button class="nav-button next">→</button>
+
+        <div class="dots-container">
+            <!-- Los dots se generarán con JS -->
+        </div>
+
+        <div class="language-buttons">
+           <a href="popup.html" class="lang-btn">Español</a>
+           <a href="popup.html" class="lang-btn">English</a>
+           <a href="popup.html" class="lang-btn">Germanny</a>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        const dotsContainer = document.querySelector('.dots-container');
+        let currentSlide = 0;
+        let audio = new Audio('SOUND/papito.mp3'); // Reemplazar con URL real
+
+        // Crear dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if(i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlides() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            audio.play();
+            updateSlides();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            audio.play();
+            updateSlides();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            audio.play();
+            updateSlides();
+        }
+
+        // Auto-play
+        setInterval(nextSlide, 5000);
+
+        // Event listeners
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+    </script>
+</body>
+</html>

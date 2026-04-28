@@ -1,0 +1,21 @@
+:root {
+  --border1: 2px solid red;
+  --border2: 2px solid red;
+  --border1r: 35px;
+  --border2r: 50%;
+  --gradiente1: linear-gradient(hsla(136, 93%, 32%, 0.557) 15%, #0d911c 100%);
+  --box-sh1: 0 0 10px 10px rgba(207, 199, 199, 0.521);
+  --box-sh2: 0 0 10px 10px rgba(29, 209, 38, 0.521);
+}
+
+/* border: var(--gaby); */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  max-width: 1600px;
+  margin: 0 auto;
+  text-decoration: none;
+  list-style: none;
+}
